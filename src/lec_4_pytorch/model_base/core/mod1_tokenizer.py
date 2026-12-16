@@ -2,6 +2,7 @@
 import tiktoken
 
 # GPT-2 Tokenizer, this vocabv (token -> map)
+# use instead of gpt3 vocab somehting else for exampel bigger: cl100k_base or o200k_base
 class GPT2Tokenizer:
     def __init__(self):
         self.enc_vocab = tiktoken.get_encoding("gpt2")
