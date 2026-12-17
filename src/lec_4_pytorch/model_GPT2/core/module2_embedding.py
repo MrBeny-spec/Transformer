@@ -14,6 +14,10 @@ class InputEmbedding(torch.nn.Module):
         # Alocation of position to matrix
         self.positional_embedding = torch.nn.Embedding(positional_context_length, token_dimensions)
 
+        # We specifically set this.... It is default for embedding but to show that autograd will start from this part
+        self.static_embedding.weight.requires_grad_(True)
+        self.positional_embedding.weight.requires_grad_(True)
+
         # Make smaller init weight values, so it wont explode at start
         # Why exactly 0.02? vus its empirical value: CLAUDE: it worked well, and everyone copies it. xD
         torch.nn.init.normal_(self.static_embedding.weight, mean=0.0, std=0.02) 
