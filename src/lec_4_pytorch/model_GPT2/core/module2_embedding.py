@@ -1,17 +1,17 @@
 import torch
 
+from lec_4_pytorch.model_GPT2.config import positional_context_length, token_dimensions
 from lec_4_pytorch.model_GPT2.core.module1_tokenizer import tokenizer
-from lec_4_pytorch.model_GPT2.config import token_dimensions, positional_context_length
 
 
 class InputEmbedding(torch.nn.Module):
     
     def __init__(self, tokenizer_size: int, token_dimensions: int, positional_context_length: int):
         super().__init__()
-        # Alocation of vocab to matrix
+        # Alocation of vocab to matrix with tokenizer_size = number of rows, token_dimensions = number of columns
         self.static_embedding = torch.nn.Embedding(tokenizer_size, token_dimensions)
 
-        # Alocation of position to matrix
+        # Alocation of position to matrix with positional_context_length = number of rows, token_dimensions = number of columns
         self.positional_embedding = torch.nn.Embedding(positional_context_length, token_dimensions)
 
         # We specifically set this.... It is default for embedding but to show that autograd will start from this part
@@ -32,9 +32,4 @@ class InputEmbedding(torch.nn.Module):
         positionals = torch.arange(T, device = ids.device) 
         return self.static_embedding(ids) + self.positional_embedding(positionals)
 
-
 embedding = InputEmbedding(tokenizer.vocab_size, token_dimensions, positional_context_length)
-
-ids = torch.tensor([tokenizer.encode("Hello world, how are you")])
-
-print(embedding.forward(ids))

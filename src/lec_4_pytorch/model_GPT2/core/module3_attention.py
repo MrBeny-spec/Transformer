@@ -1,12 +1,10 @@
 
 import torch
-from torch import Module
-
 
 from lec_4_pytorch.model_GPT2.config import token_dimensions, head_size
 
 
-class Head(torch.nn.Module):
+class AttentionHead(torch.nn.Module):
     def __init__(self, token_dimensions: int = token_dimensions, head_size: int = head_size):
         super().__init__()
         # We set bias to false because default value for Linear is True like in nn, z = x @ W + b
@@ -17,5 +15,15 @@ class Head(torch.nn.Module):
         # MASK BLOCK
         
 
-    def forward():
-        ...
+    def forward(self, input: torch.Tensor) -> torch.Tensor:
+        # This in forwarding input into processing query matrix with input like: input @ weight.transpose
+        # one could also write Q = self.query.forward(input), but this is cleaner and some stuff could break, not for this tho
+        Q = self.query(input)
+
+        # Normalization for later
+        d_k = Q.shape[-1]
+
+        return self.query
+
+
+attention = AttentionHead()
