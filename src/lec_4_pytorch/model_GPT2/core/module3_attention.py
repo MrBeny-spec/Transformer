@@ -1,11 +1,11 @@
 
 import torch
 
-from lec_4_pytorch.model_GPT2.config import token_dimensions, head_size
+from lec_4_pytorch.model_GPT2.config import token_dimensions, head_size, positional_context_length
 
 
 class AttentionHead(torch.nn.Module):
-    def __init__(self, token_dimensions: int = token_dimensions, head_size: int = head_size):
+    def __init__(self, token_dimensions: int = token_dimensions, head_size: int = head_size, context_length: int = positional_context_length):
         super().__init__()
         # We set bias to false because default value for Linear is True like in nn, z = x @ W + b
         self.key = torch.nn.Linear(token_dimensions, head_size, bias=False)
@@ -13,7 +13,8 @@ class AttentionHead(torch.nn.Module):
         self.value = torch.nn.Linear(token_dimensions, head_size, bias=False)
 
         # Mask which stes future lookups infinite so words will learn to predict without cheating, like knowing future words
-        mask = torch.full((token_dimensions, token_dimensions), float("-inf")).triu(diagonal=1)
+        # torch.full creates full matrix with -inf, triu is making triangle out of this matrix, where diagonal 0 would be -inf elements also on diagonal, but we need only elements above diagonal
+        mask = torch.full((context_length, context_length), float("-inf")).triu(diagonal=1)
 
         # makes self.mask a tensor that belongs to the module, so it moves with the model.
         self.register_buffer("mask", mask)
@@ -28,9 +29,15 @@ class AttentionHead(torch.nn.Module):
         # scaling for later
         d_k = Q.shape[-1]
 
-        score = (Q @ K.transpose(-2, -1)) / (d_k**0.5)
-        
-        return self.query
+        # if input is lower than context length (here it is: positional_context_length) then we need to add mask with just this shape and not whole generetad one which is on positional_context_length x positional_context_length
+        seq_len = input.shape[1]
 
+        score = (Q @ K.transpose(-2, -1)) / (d_k**0.5)
+
+        # torch tensor, this mask, implement __getitem__ so that [:seq_len, :seq_len] slices both dimensions and it works, in normla python it would casue error.
+        score = score + self.mask[:seq_len, :seq_len]
+
+        weight = torch.nn.functional.softmax(score, dim=-1)
+        return weight @ V
 
 attention = AttentionHead()
