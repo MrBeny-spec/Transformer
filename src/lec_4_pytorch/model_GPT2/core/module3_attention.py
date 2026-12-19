@@ -12,17 +12,24 @@ class AttentionHead(torch.nn.Module):
         self.query = torch.nn.Linear(token_dimensions, head_size, bias=False)
         self.value = torch.nn.Linear(token_dimensions, head_size, bias=False)
 
-        # MASK BLOCK
-        
+        # Mask which stes future lookups infinite so words will learn to predict without cheating, like knowing future words
+        mask = torch.full((token_dimensions, token_dimensions), float("-inf")).triu(diagonal=1)
+
+        # makes self.mask a tensor that belongs to the module, so it moves with the model.
+        self.register_buffer("mask", mask)
 
     def forward(self, input: torch.Tensor) -> torch.Tensor:
         # This in forwarding input into processing query matrix with input like: input @ weight.transpose
         # one could also write Q = self.query.forward(input), but this is cleaner and some stuff could break, not for this tho
         Q = self.query(input)
+        K = self.key(input)
+        V = self.value(input)
 
-        # Normalization for later
+        # scaling for later
         d_k = Q.shape[-1]
 
+        score = (Q @ K.transpose(-2, -1)) / (d_k**0.5)
+        
         return self.query
 
 
