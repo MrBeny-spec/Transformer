@@ -1,10 +1,16 @@
 
 import torch
 
-from lec_4_pytorch.model_GPT2.config import token_dimensions, head_size, positional_context_length
+from lec_4_pytorch.model_GPT2.config import (
+    head_size,
+    positional_context_length,
+    token_dimensions,
+)
 
 
 class AttentionHead(torch.nn.Module):
+    mask: torch.Tensor          # tells pyright what register_buffer creates
+
     def __init__(self, token_dimensions: int = token_dimensions, head_size: int = head_size, context_length: int = positional_context_length):
         super().__init__()
         # We set bias to false because default value for Linear is True like in nn, z = x @ W + b
@@ -44,4 +50,4 @@ class AttentionHead(torch.nn.Module):
         weight = torch.nn.functional.softmax(score, dim=-1)
         return weight @ V
 
-attention = AttentionHead() 
+

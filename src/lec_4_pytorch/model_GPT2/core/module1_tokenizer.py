@@ -13,11 +13,9 @@ class GPT2Tokenizer:
     def encode(self, text: str) -> list[int]:
         return self.enc_vocab.encode_ordinary(text) # ignores special tokens in text
 
-    def decode(self, ids: int) -> str:
+    def decode(self, ids: list[int]) -> str:
         return self.enc_vocab.decode(ids)
 
-
-tokenizer = GPT2Tokenizer()
 
 
 

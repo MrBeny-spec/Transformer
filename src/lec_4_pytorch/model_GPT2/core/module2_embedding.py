@@ -1,8 +1,5 @@
 import torch
 
-from lec_4_pytorch.model_GPT2.config import positional_context_length, token_dimensions
-from lec_4_pytorch.model_GPT2.core.module1_tokenizer import tokenizer
-
 
 class InputEmbedding(torch.nn.Module):
     
@@ -32,4 +29,4 @@ class InputEmbedding(torch.nn.Module):
         positionals = torch.arange(T, device = ids.device) 
         return self.static_embedding(ids) + self.positional_embedding(positionals)
 
-embedding = InputEmbedding(tokenizer.vocab_size, token_dimensions, positional_context_length)
+
