@@ -9,6 +9,7 @@ class MultiHead(torch.nn.Module):
 
         super().__init__()
 
+        # For residual 
         self.layer_norm = torch.nn.LayerNorm(token_dimensions)
         
         # number of head times attention block size has to give same dimension as token dimensions
@@ -21,7 +22,7 @@ class MultiHead(torch.nn.Module):
         self.w_out_proj = torch.nn.Linear(token_dimensions, token_dimensions, bias=False)
 
     def forward(self, input: torch.Tensor) -> torch.Tensor:
-        # we normalize input
+        # we normalize input and we need to create new variable becuase we will add output of attentions to input, that is principle of residual
         norm_input = self.layer_norm(input)
         
         outs = [head(norm_input) for head in self.multi_heads]

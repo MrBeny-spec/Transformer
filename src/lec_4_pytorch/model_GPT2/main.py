@@ -4,6 +4,7 @@ from lec_4_pytorch.model_GPT2.config import positional_context_length, token_dim
 from lec_4_pytorch.model_GPT2.core.module1_tokenizer import GPT2Tokenizer
 from lec_4_pytorch.model_GPT2.core.module2_embedding import InputEmbedding
 from lec_4_pytorch.model_GPT2.core.module4_multihead import MultiHead
+from lec_4_pytorch.model_GPT2.core.module5_feedforward import FeedForward
 
 
 from torchinfo import summary
@@ -25,7 +26,7 @@ print(tok, "\n")
 
 # Module 2
 embedding = InputEmbedding(tokenizer.vocab_size, token_dimensions, positional_context_length)
-emb = embedding.forward(tok)
+emb = embedding(tok)
 print("Output after embedding of said list of tokens: ")
 print(emb, "\n")
 
@@ -38,13 +39,14 @@ print(emb, "\n")
 
 # Module 4
 multi_head = MultiHead()
-m_head = multi_head.forward(emb)
+m_head = multi_head(emb)
 print("Output after multiple attentions of said embedding matrix: ")
 print(m_head, "\n")
 
 # Module 5
 
-
+feed_forward = FeedForward()
+f_forward = feed_forward(m_head)
 
 
 
@@ -52,6 +54,7 @@ print(m_head, "\n")
 
 summary(embedding, input_data=tok)
 summary(MultiHead(), input_data=emb)
+summary(FeedForward(), input_data=m_head)
 
 # label each axis with the actual tokens
 labels = [tokenizer.decode([i]) for i in tok[0].tolist()]

@@ -1,9 +1,10 @@
 import torch
 
+from lec_4_pytorch.model_GPT2.config import token_dimensions, positional_context_length
 
 class InputEmbedding(torch.nn.Module):
     
-    def __init__(self, tokenizer_size: int, token_dimensions: int, positional_context_length: int):
+    def __init__(self, tokenizer_size: int, token_dimensions: int = token_dimensions, positional_context_length: int = positional_context_length):
         super().__init__()
         # Alocation of vocab to matrix with tokenizer_size = number of rows, token_dimensions = number of columns
         self.static_embedding = torch.nn.Embedding(tokenizer_size, token_dimensions)
