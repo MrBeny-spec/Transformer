@@ -5,9 +5,16 @@ from lec_4_pytorch.model_GPT2.core.module1_tokenizer import GPT2Tokenizer
 from lec_4_pytorch.model_GPT2.core.module2_embedding import InputEmbedding
 from lec_4_pytorch.model_GPT2.core.module4_multihead import MultiHead
 
+
+from torchinfo import summary
+from torchview import draw_graph
+import matplotlib.pyplot
+
+
+
 print("Input string which will be put into transformer: ")
-#input_string = "I still love her, but whatever right"
-input_string = "Hello world"
+input_string = "I still love her, but whatever right"
+#input_string = "Hello world"
 print(input_string, "\n")
 
 # Module 1
@@ -36,3 +43,28 @@ print("Output after multiple attentions of said embedding matrix: ")
 print(m_head, "\n")
 
 # Module 5
+
+
+
+
+
+
+
+summary(embedding, input_data=tok)
+summary(MultiHead(), input_data=emb)
+
+# label each axis with the actual tokens
+labels = [tokenizer.decode([i]) for i in tok[0].tolist()]
+
+n = len(multi_head.multi_heads)
+fig, axes = matplotlib.pyplot.subplots(1, n, figsize=(4 * n, 4))
+for h, ax in enumerate(axes):
+    w = multi_head.multi_heads[h].last_weight[0]  # [T, T], first batch item
+    ax.imshow(w, cmap="viridis", vmin=0, vmax=1)
+    ax.set_title(f"head {h}")
+    ax.set_xticks(range(len(labels)), labels, rotation=90)
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_xlabel("attends to (key)")
+    ax.set_ylabel("token (query)")
+matplotlib.pyplot.tight_layout()
+matplotlib.pyplot.savefig("attention.png")

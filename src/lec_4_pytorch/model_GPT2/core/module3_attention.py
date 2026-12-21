@@ -48,6 +48,9 @@ class AttentionHead(torch.nn.Module):
         # we apply softmax on score matrix rows, if 1 it would be sowftmax on columns
         # softmax is e^score / sum of e^score, so e^-inf is zero so rows are like 1, 1/2 1/2, 1/3 1/3 1/3, .... and so on on first call, like thats okey 
         weight = torch.nn.functional.softmax(score, dim=-1)
+
+        self.last_weight = weight.detach()
+
         return weight @ V
 
 

@@ -6,7 +6,11 @@ from lec_4_pytorch.model_GPT2.core.module3_attention import AttentionHead
 
 class MultiHead(torch.nn.Module):
     def __init__(self, n_head: int = n_head, token_dimensions: int = token_dimensions):
+
         super().__init__()
+
+        self.layer_norm = torch.nn.LayerNorm(token_dimensions)
+        
         # number of head times attention block size has to give same dimension as token dimensions
         assert token_dimensions % n_head == 0, f"token_dimensions ({token_dimensions}) must be divisible by n_head ({n_head})"
 
@@ -17,12 +21,14 @@ class MultiHead(torch.nn.Module):
         self.w_out_proj = torch.nn.Linear(token_dimensions, token_dimensions, bias=False)
 
     def forward(self, input: torch.Tensor) -> torch.Tensor:
-        outs = [head.forward(input) for head in self.multi_heads]
+        # we normalize input
+        norm_input = self.layer_norm(input)
+        
+        outs = [head(norm_input) for head in self.multi_heads]
 
-        # torch.cat is joining tensors, and we need to make back token_dimensions x token_dimensions so we need to append outputs to column dimension, but with batches it can be not 2 so safest option is to use -1
-        out = torch.cat(outs, dim=-1)
-        return self.w_out_proj(out)
+        # torch.cat is joining tensors, and we need to make back token_dimensions x token_dimensions so we need to append outputs to column dimension, but with batches it can be not 2 so safest option is to use -1ň
+        # We also add correection to input so this is main procedure for attention, like correction to input
+        return input + self.w_out_proj(torch.cat(outs, dim=-1))
         
 
-    
 

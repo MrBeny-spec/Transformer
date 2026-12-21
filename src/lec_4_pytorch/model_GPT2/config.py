@@ -3,17 +3,17 @@
 
 # FIRST INTRO: module2_embedding
 # Number of dimensions for token
-token_dimensions: int = 6
+token_dimensions: int = 256
 
 # FIRST INTRO: module2_embedding
 # Look up the position instead of the token id, for positional embedding
 # input ids after tokenization cannot be bigger that this number, it will casue error as in embedding.forward add static and positional tensors, but if static will have more ids that positional tensor rows it will crash as one can not add them
-positional_context_length: int = 3
+positional_context_length: int = 128
 
 # FIRST INTRO: module3_attention
 # another hyperparametr which sets this Q, K, V matrixes to this size (token_dimensions * head_size)
-head_size: int = 2
+head_size: int = 64
 
 # FIRST INTRO: module4_multihead
 # This sets how many heads we want one accualy wants to have head size = token_dimensions / n_head 
-n_head: int = 3
+n_head: int = 4
