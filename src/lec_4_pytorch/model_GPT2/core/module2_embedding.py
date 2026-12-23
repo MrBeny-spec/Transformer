@@ -1,6 +1,7 @@
 import torch
 
-from lec_4_pytorch.model_GPT2.config import token_dimensions, positional_context_length
+from lec_4_pytorch.model_GPT2.config import positional_context_length, token_dimensions
+
 
 class InputEmbedding(torch.nn.Module):
     

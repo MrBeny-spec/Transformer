@@ -1,7 +1,7 @@
 import torch
 
-
 from lec_4_pytorch.model_GPT2.config import token_dimensions
+
 
 class FeedForward(torch.nn.Module):
 

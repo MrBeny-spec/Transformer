@@ -1,10 +1,11 @@
 
 import torch
 
+from lec_4_pytorch.model_GPT2.config import n_blocks, token_dimensions
 from lec_4_pytorch.model_GPT2.core.module2_embedding import InputEmbedding
 from lec_4_pytorch.model_GPT2.core.module4_multihead import MultiHead
 from lec_4_pytorch.model_GPT2.core.module5_feedforward import FeedForward
-from lec_4_pytorch.model_GPT2.config import n_blocks, token_dimensions
+
 
 class GPT(torch.nn.Module):
 

@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# tokenized datasets
+*.bin
+src/lec_4_pytorch/model_GPT2/data/
+
+# model checkpoints
+*.pt

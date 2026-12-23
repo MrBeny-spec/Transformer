@@ -8,9 +8,17 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "datasets>=5.2.0",
+    "graphviz>=0.21",
     "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pyright>=1.1.414",
+    "ruff>=0.17.8",
     "tiktoken>=0.14.0",
     "torch>=2.15.0",
+    "torchinfo>=1.8.0",
+    "torchtext>=0.6.0",
+    "torchview>=0.2.7",
 ]
 
 [project.scripts]

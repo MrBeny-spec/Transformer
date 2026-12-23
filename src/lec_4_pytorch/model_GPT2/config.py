@@ -1,4 +1,8 @@
 
+
+
+device = "cpu"
+
 # Hyperparameters
 
 # FIRST INTRO: module2_embedding
@@ -19,6 +23,13 @@ head_size: int = 32
 n_head: int = 4
 
 
-# # FIRST INTRO: 
+# FIRST INTRO: 
 # This sets number of block, pairs of multihead and forward layers
 n_blocks = 4
+
+
+# FIRST INTRO: 
+# This sets number of block, pairs of multihead and forward layers
+batch_size = 32
+
+

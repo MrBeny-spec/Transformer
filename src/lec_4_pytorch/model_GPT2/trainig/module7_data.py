@@ -1,21 +1,18 @@
-import torch
-
-import os
-import numpy
 from pathlib import Path
 
-from torch.utils.data import DataLoader, Dataset
+import numpy
+import torch
 from datasets import load_dataset
+from torch.utils.data import Dataset
 
 from lec_4_pytorch.model_GPT2.config import positional_context_length
-from lec_4_pytorch.model_GPT2.main import tokenizer
-
+from lec_4_pytorch.model_GPT2.core.module1_tokenizer import GPT2Tokenizer
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 
 
 
-def prepare(split: str) -> Path:
+def prepare(split: str, tokenizer: GPT2Tokenizer) -> Path:
   
     path = DATA_DIR / f"wikitext103_{split}.bin"
 
@@ -48,10 +45,6 @@ class WikiText103(Dataset):
         local_index = index * self.positional_context_length
         data_chunk = self.train_data[local_index : local_index + self.positional_context_length + 1]
         data_chunk = torch.from_numpy(data_chunk.astype(numpy.int64))
-        print(data_chunk)
         return data_chunk[:-1], data_chunk[1:]
-    
-pre = WikiText103(prepare("train"))
-val = WikiText103(prepare("validation"))
-pre.__getitem__(10)
-val.__getitem__(10)
+
+
