@@ -1,15 +1,13 @@
 import torch
+import sys
+import os
 
-from lec_4_pytorch.model_GPT2.config import (
-    device,
-)
+from lec_4_pytorch.model_GPT2.config import device, CHECKPOINT_PATH
 from lec_4_pytorch.model_GPT2.core.module1_tokenizer import GPT2Tokenizer
 from lec_4_pytorch.model_GPT2.core.module6_GPT import GPT
-from lec_4_pytorch.model_GPT2.trainig.module8_trainloop import (
-    get_dataloaders,
-    test_model,
-    train_model,
-)
+from lec_4_pytorch.model_GPT2.trainig.module8_trainloop import get_dataloaders, test_model, train_model
+
+from lec_4_pytorch.model_GPT2.core.helper_functions import ask_yes_no, save_model, load_model
 
 # print("Input string which will be put into transformer: ")
 # input_string = "I still love her, but whatever right"
@@ -52,13 +50,36 @@ if __name__ == "__main__":
 
 
     # Module 7-8
-    loss_fn = torch.nn.CrossEntropyLoss()
-    optimizer = torch.optim.AdamW(gpt.parameters(), lr=3e-4, weight_decay=0.1)
-    train_dataloader, test_dataloader = get_dataloaders(tokenizer)
-    epochs = 2
-    for epoch in range(epochs):
-        print(f"Epoch {epoch+1}\n-------------------------------")
 
-        train_model(train_dataloader, gpt, loss_fn, optimizer)
-        test_model(test_dataloader, gpt, loss_fn)
-    print("Done!")
+    print(f"Torch is using {torch.get_num_threads()} number of threads")
+    print(f"System has {os.cpu_count()} number of threads")   
+
+    if ask_yes_no("Do you want to train model? "):
+        if ask_yes_no("Do you want to load model? "):
+            load_model(gpt)
+
+        loss_fn = torch.nn.CrossEntropyLoss()
+        optimizer = torch.optim.AdamW(gpt.parameters(), lr=3e-4, weight_decay=0.1)
+        train_dataloader, test_dataloader = get_dataloaders(tokenizer)
+        epochs = 5
+        try:
+            for epoch in range(epochs):
+                print(f"Epoch {epoch+1}\n-------------------------------")
+                finished = train_model(train_dataloader, gpt, loss_fn, optimizer, 120)
+                test_model(test_dataloader, gpt, loss_fn)
+                if not finished:
+                    break
+        except KeyboardInterrupt:
+            print("\nStopped by user.")
+        finally:
+            save_model(gpt, CHECKPOINT_PATH)
+            print("Model saved.")
+
+
+    if ask_yes_no("Do you Want to talk to model? "):
+        if not load_model(gpt):
+            sys.exit()
+        ...
+    else:
+        sys.exit()
+

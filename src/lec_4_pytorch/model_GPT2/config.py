@@ -1,4 +1,8 @@
+from pathlib import Path
 
+CHECKPOINT_DIR = Path(__file__).parent.parent / "model_checkpoint"
+CHECKPOINT_DIR.mkdir(exist_ok=True)
+CHECKPOINT_PATH = CHECKPOINT_DIR / "model_checkpoint.pt"
 
 
 device = "cpu"

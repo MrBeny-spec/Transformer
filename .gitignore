@@ -15,3 +15,4 @@ src/lec_4_pytorch/model_GPT2/data/
 
 # model checkpoints
 *.pt
+*.tmp
