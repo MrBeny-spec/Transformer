@@ -12,12 +12,12 @@ def ask_yes_no(question: str) -> bool:
         print("Invalid input.")
 
 def save_model(model, path: Path) -> None:
-    torch.save(model, path.with_suffix(".tmp"))
+    torch.save(model.state_dict(), path.with_suffix(".tmp"))
     path.with_suffix(".tmp").replace(path)
 
 
 def load_model(model) -> bool:
-    if not CHECKPOINT_PATH.exist():
+    if not CHECKPOINT_PATH.exists():
         print("No saved model found.")
         return False  
     model.load_state_dict(torch.load(CHECKPOINT_PATH, map_location=device, weights_only=True))

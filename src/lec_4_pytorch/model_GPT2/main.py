@@ -2,10 +2,11 @@ import torch
 import sys
 import os
 
-from lec_4_pytorch.model_GPT2.config import device, CHECKPOINT_PATH
+from lec_4_pytorch.model_GPT2.config import device, CHECKPOINT_PATH, question_time
 from lec_4_pytorch.model_GPT2.core.module1_tokenizer import GPT2Tokenizer
 from lec_4_pytorch.model_GPT2.core.module6_GPT import GPT
 from lec_4_pytorch.model_GPT2.trainig.module8_trainloop import get_dataloaders, test_model, train_model
+from lec_4_pytorch.model_GPT2.core.module9_askingloop import model_talking
 
 from lec_4_pytorch.model_GPT2.core.helper_functions import ask_yes_no, save_model, load_model
 
@@ -65,7 +66,7 @@ if __name__ == "__main__":
         try:
             for epoch in range(epochs):
                 print(f"Epoch {epoch+1}\n-------------------------------")
-                finished = train_model(train_dataloader, gpt, loss_fn, optimizer, 120)
+                finished = train_model(train_dataloader, gpt, loss_fn, optimizer, question_time)
                 test_model(test_dataloader, gpt, loss_fn)
                 if not finished:
                     break
@@ -79,7 +80,5 @@ if __name__ == "__main__":
     if ask_yes_no("Do you Want to talk to model? "):
         if not load_model(gpt):
             sys.exit()
-        ...
-    else:
-        sys.exit()
 
+        model_talking(gpt, tokenizer)

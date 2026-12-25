@@ -1,6 +1,6 @@
 from pathlib import Path
 
-CHECKPOINT_DIR = Path(__file__).parent.parent / "model_checkpoint"
+CHECKPOINT_DIR = Path(__file__).parent / "model_checkpoint"
 CHECKPOINT_DIR.mkdir(exist_ok=True)
 CHECKPOINT_PATH = CHECKPOINT_DIR / "model_checkpoint.pt"
 
@@ -27,13 +27,17 @@ head_size: int = 32
 n_head: int = 4
 
 
-# FIRST INTRO: 
+# FIRST INTRO: module6_GPT
 # This sets number of block, pairs of multihead and forward layers
 n_blocks = 4
 
 
-# FIRST INTRO: 
+# FIRST INTRO: module8_trainloop
 # This sets number of block, pairs of multihead and forward layers
 batch_size = 32
 
 
+
+# FIRST INTRO: module8_trainloop
+# This sets how much time has to pass before it ask you if you want to continue
+question_time = 1800
