@@ -62,7 +62,7 @@ if __name__ == "__main__":
         loss_fn = torch.nn.CrossEntropyLoss()
         optimizer = torch.optim.AdamW(gpt.parameters(), lr=3e-4, weight_decay=0.1)
         train_dataloader, test_dataloader = get_dataloaders(tokenizer)
-        epochs = 5
+        epochs = 1
         try:
             for epoch in range(epochs):
                 print(f"Epoch {epoch+1}\n-------------------------------")
