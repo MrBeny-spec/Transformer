@@ -39,4 +39,4 @@ batch_size = 32
 
 # FIRST INTRO: module8_trainloop
 # This sets how much time has to pass before it ask you if you want to continue
-question_time = 28800
+question_time = 3600

@@ -40,7 +40,9 @@ def train_model(dataloader: DataLoader, model: GPT, loss_fn, optimizer, question
         if time.time() - last_question_time >= question_time:
             save_model(model, CHECKPOINT_PATH)
             print(f"  saved checkpoint at batch {batch}")
-            if not ask_yes_no(f"An {time.time() - last_question_time}seconds passed. Continue training?"):
+            
+            # I set this to True becuase of Kaggle, background checks, so it wont ask
+            if not ask_yes_no(f"An {time.time() - last_question_time} seconds passed. Continue training?", True): 
                 return False
             last_question_time = time.time()   
 
