@@ -3,10 +3,13 @@ from pathlib import Path
 
 from lec_4_pytorch.model_GPT2.config import CHECKPOINT_PATH, device
 
-def ask_yes_no(question: str) -> bool:
-    """Ask until the user types Y or N. Returns True for Y."""
+def ask_yes_no(question: str, default: bool = False) -> bool:
     while True:
-        answer = input(f"{question} (Y/N): ").strip().upper()
+        try:
+            answer = input(f"{question} (Y/N): ").strip().upper()
+        except EOFError:
+            print(f"{question} -> no input, using {'Y' if default else 'N'}")
+            return default
         if answer in ("Y", "N"):
             return answer == "Y"
         print("Invalid input.")
